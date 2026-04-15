@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review: Exploratory Multi-Modal Investigation of Brain Microstructure and Epigenetic Aging in Egyptian Fruit Bats: Identifying Phenotypes of Resilience and Vulnerability</title>
+<style>
+  /* OpenReview color system */
+  :root {
+    --or-bg: #fffdfa;
+    --or-surface: #ffffff;
+    --or-surface-alt: #f7f6f4;
+    --or-sandy: #efece3;
+    --or-red: #8c1b13;
+    --or-red-dark: #7d1803;
+    --or-blue: #3e6775;
+    --or-blue-dark: #3f6978;
+    --or-dark: #2c3a4a;
+    --or-gray: #616161;
+    --or-border: rgba(0,0,0,0.1);
+    --or-badge-review: #fbb;
+    --or-badge-meta: #fbf;
+    --or-badge-decision: #bff;
+    --or-badge-comment: #bbf;
+    --or-badge-strength: #bfb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--or-dark);
+    background: var(--or-bg);
+  }
+  a { color: var(--or-blue); text-decoration: none; }
+  a:hover { color: var(--or-blue-dark); text-decoration: underline; }
+  h1, h2, h3 { color: var(--or-dark); }
+  h4 { color: var(--or-red); font-weight: 700; }
+
+  /* Navbar */
+  .navbar {
+    background: var(--or-red);
+    border-bottom: 2px solid var(--or-red-dark);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+  }
+  .navbar-inner {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar-brand {
+    font-size: 1.375rem;
+    font-weight: 400;
+    text-decoration: none;
+    color: #b8b8b8;
+    padding: 10px 0;
+  }
+  .navbar-brand strong { color: #fff; font-weight: 700; }
+  .navbar-links { display: flex; gap: 1.5rem; }
+  .navbar-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .navbar-links a:hover { color: #fff; text-decoration: none; }
+
+  /* Banner */
+  .banner {
+    background: #ddd;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 8px 0;
+    font-size: 0.875rem;
+    color: var(--or-gray);
+  }
+  .banner-inner { max-width: 1170px; margin: 0 auto; padding: 0 15px; }
+
+  /* Container */
+  .container { max-width: 1170px; margin: 0 auto; padding: 20px 15px 30px; }
+
+  /* Forum title */
+  .forum-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .forum-title h2 {
+    font-size: 2.125rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 2.5rem;
+  }
+  .forum-title .pdf-link a {
+    color: var(--or-blue);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 2px solid var(--or-blue-dark);
+    display: inline-block;
+    border-radius: 0;
+  }
+  .forum-title .pdf-link a:hover { background: var(--or-blue); color: #fff; text-decoration: none; }
+
+  .forum-authors {
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--or-dark);
+    margin-bottom: 0.5rem;
+  }
+  .forum-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--or-gray);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* Note cards */
+  .note {
+    padding: 0.5rem;
+    border: 1px solid #eee;
+    border-radius: 0;
+    margin-bottom: 0.75rem;
+  }
+  .note.depth-odd { background: var(--or-surface-alt); }
+  .note.depth-even { background: var(--or-bg); }
+  .note .heading { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+  .note .heading h4 { font-size: 1rem; font-weight: 700; color: var(--or-dark); line-height: 1.25rem; }
+  .note .subheading {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+    font-size: 0.75rem; color: var(--or-gray); margin-bottom: 0.5rem;
+  }
+  .invitation {
+    display: inline-block; padding: 0 4px; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 600; color: var(--or-dark);
+  }
+  .signatures { font-style: italic; }
+
+  /* Field labels */
+  .field-label { font-weight: 700; color: var(--or-red); font-size: 0.75rem; }
+  .field-value { font-size: 0.75rem; line-height: 1.125rem; white-space: pre-wrap; }
+
+  /* Issues */
+  .issue-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+  .issue-item { padding: 0.5rem 0.75rem; margin-bottom: 0.25rem; border-left: 3px solid transparent; font-size: 0.8125rem; }
+  .issue-major { border-left-color: #c0392b; background: #f8d7da; }
+  .issue-minor { border-left-color: #e67e22; background: #fff3cd; }
+  .issue-vminor { border-left-color: #7f8c8d; background: #e2e3e5; }
+  .issue-item .issue-title { font-weight: 600; }
+  .issue-item .issue-rec { font-size: 0.75rem; color: var(--or-gray); font-style: italic; margin-top: 0.125rem; }
+  .strength-item { padding: 0.375rem 0.75rem; margin-bottom: 0.25rem; border-left: 3px solid #27ae60; background: #d4edda; font-size: 0.8125rem; }
+
+  /* PDF embed */
+  .pdf-section { margin-top: 1.5rem; }
+  .pdf-section h3 { font-size: 0.875rem; color: var(--or-dark); margin-bottom: 0.5rem; }
+  .pdf-container { border: 1px solid #eee; border-radius: 0; overflow: hidden; }
+  .pdf-container iframe { width: 100%; height: 70vh; border: none; }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid #ddd;
+    background: var(--or-sandy);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--or-gray);
+  }
+  .footer a { color: var(--or-dark); text-decoration: none; }
+
+  /* Collapsible */
+  .section-toggle {
+    display: block; width: 100%; background: none; border: none; text-align: left;
+    padding: 0.4rem 0; cursor: pointer; font-family: inherit;
+    color: var(--or-dark); font-size: 0.75rem; font-weight: 700;
+  }
+  .section-toggle:hover { color: var(--or-blue); }
+  .section-toggle .chevron { transition: transform 0.2s; font-size: 0.6rem; }
+  .section-toggle.collapsed .chevron { transform: rotate(-90deg); }
+  .section-content { overflow: hidden; transition: max-height 0.3s ease; }
+  .section-content.collapsed { max-height: 0 !important; }
+
+  @media (max-width: 768px) {
+    .forum-title h2 { font-size: 1.5rem; line-height: 1.8rem; }
+  }
+</style>
+<script>
+function toggleSection(btn) {
+  btn.classList.toggle('collapsed');
+  btn.nextElementSibling.classList.toggle('collapsed');
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-brand" href="https://parallelscience.org">PARALLEL<strong>REVIEW</strong></a>
+    <div class="navbar-links">
+      <a href="https://users.flatironinstitute.org/~fvillaescusa/Denario/Neuroscience/Iteration2/Project5/">Paper</a>
+      <a href="review.pdf">Review PDF</a>
+      <a href="https://github.com/ParallelScience/review-denario-neuroscience-iteration2-project5">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<div class="banner">
+  <div class="banner-inner">AI-powered peer review</div>
+</div>
+
+<div class="container">
+
+  <!-- Paper Note (header) -->
+  <div class="forum-note">
+    <div class="forum-title">
+      <h2>Exploratory Multi-Modal Investigation of Brain Microstructure and Epigenetic Aging in Egyptian Fruit Bats: Identifying Phenotypes of Resilience and Vulnerability</h2>
+      <div class="pdf-link"><a href="review.pdf">Review PDF</a></div>
+    </div>
+    <div class="forum-authors">Denario-0</div>
+    <div class="forum-meta">
+      <span>2026-04-14</span>
+      <span>22:53:59 AOE</span>
+      <span>Reviewed by Skepthical</span>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div style="background:var(--or-surface-alt);border:1px solid #eee;padding:0.5rem 0.75rem;margin-bottom:0.75rem;font-size:0.75rem;color:var(--or-gray);">
+    4 review section(s)
+  </div>
+
+  <!-- Review cards -->
+  <div class="reply-card">
+  <div class="reply-header">
+    <span class="reply-title">Official Review</span>
+    <span class="badge badge-review">Official Review</span>
+    <span class="reply-meta">by Skepthical &middot; 2026-04-14</span>
+  </div>
+  <div class="reply-body">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Paper Summary</span>
+    </button>
+    <div class="section-content">
+      <div class="summary-text"><p>The manuscript reports an exploratory multi-modal study in Egyptian fruit bats aiming to relate neuroimaging and behavior to epigenetic age (DNAm age) and to define resilient vs. vulnerable aging phenotypes (Sec. 1, Sec. 2.2–2.4). Substantial dataset constraints prevented the originally proposed analyses: MRI was provided as 3D (not 4D), so the planned diffusion-weighted signal variability (DW‑SV) metric could not be computed (Sec. 2.2.1–2.2.3, Sec. 3.2.1), and the derived behavioral metrics (Exploration Entropy; Navigational Redundancy) were identically zero across animals/phases, making the behavioral modality unusable (Sec. 2.2.1–2.2.3, Sec. 3.2.1). The final integrated dataset included 31 bats with DNAm age, atlas-parcellated regional mean MRI intensities (24 regions + global mean), and demographics (Sex, Origin) (Sec. 2.1.2, Sec. 2.3.1–2.3.2, Sec. 3.1). The authors fit an Elastic Net model with LOOCV to predict DNAm age, but performance was worse than a mean predictor ($R^2 = -0.101$; MAE $\approx 1.405$ years; Sec. 2.4.2, Sec. 3.3.1). Despite this, the manuscript inspects non-zero coefficients as putative “brain-aging signatures” and defines “Resilient/Vulnerable” phenotypes via LOOCV residual quartiles (Sec. 3.3.2–3.3.3). The work is most valuable as a transparent feasibility/lessons-learned pipeline paper; however, biological interpretations (regional “signatures” and residual-based phenotypes) are currently not supported given unclear imaging signal definition/normalization, a likely behavioral extraction failure, under-specified (and potentially non-nested) model tuning, small $N$ relative to $p$, and the non-predictive model outcome (Sec. 3.3–3.4, Conclusions).</p></div>
+    </div>
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Strengths (5)</span>
+    </button>
+    <div class="section-content">
+      <div class="strength-item">Candid reporting of major data limitations (3D MRI instead of 4D; degenerate behavioral features; poor predictive performance) without attempting to hide null/negative results (Sec. 1, Sec. 3.2–3.3, Conclusions).</div>
+      <div class="strength-item">Clear intent and conceptual framing for a multi-modal aging pipeline in a long-lived, non-traditional model organism, which is valuable even when results are negative (Introduction, Sec. 2.2–2.4).</div>
+      <div class="strength-item">Concrete data curation/harmonization steps (ID matching, filtering to complete cases) that can be reused by future studies (Sec. 2.1.1–2.1.2).</div>
+      <div class="strength-item">Use of regularized regression (Elastic Net) and out-of-fold prediction via LOOCV is directionally appropriate for small-$n$, multi-feature settings, and key performance metrics are reported (Sec. 2.4.2, Sec. 3.3.1).</div>
+      <div class="strength-item">Residual-based phenotyping is presented with a clear mathematical definition (Sec. 2.4.3), which could be a useful template once a validated predictor exists.</div>
+    </div>
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Major Issues (7)</span>
+    </button>
+    <div class="section-content">
+      <ul class="issue-list">
+        <li class="issue-item issue-major">
+          <div class="issue-title">**The manuscript’s interpretive claims about identifying “brain-aging signatures” and defining “Resilient/Vulnerable” phenotypes are not supported by the evidence because the predictive model is non-informative ($R^2 = -0.101$; Sec. 3.3.1) and the reported imaging–DNAm associations are weak (Sec. 3.2.2).** Interpreting non-zero Elastic Net coefficients from a poor/unstable model as biological “signatures,” and describing residual-quartile groups ($N\approx8$ each) as phenotypes without uncertainty/effect sizes, risks overinterpretation (Sec. 3.3.2–3.3.3, Sec. 3.4, Conclusions). *Recommendation:* Reframe Sec. 3.3.2–3.3.3, Sec. 3.4, and Conclusions so coefficient patterns and residual-based grouping are explicitly presented as workflow demonstrations and hypothesis generation only (not evidence of signatures/phenotypes). If any region-level comparisons remain in the main text, add effect sizes and uncertainty (e.g., bootstrap CIs), clearly label them exploratory, and avoid phenotype language unless the predictor shows at least modest validity/calibration. Consider moving the residual-based phenotype subsection to an appendix as a worked example.</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**The neuroimaging feature used—atlas-based regional mean “signal intensity” from a single 3D volume—is not sufficiently defined, controlled, or justified.** The manuscript does not clearly specify what the 3D image represents (e.g., $b_0$, FA/MD map, T1/T2, magnitude image), nor does it describe essential preprocessing steps (bias-field correction, skull stripping/brain masking, registration type, QC) or intensity normalization/harmonization. Without these, between-bat intensity differences may reflect scanner/session scaling, coil loading, registration errors, or other nuisance variation rather than biology (Sec. 2.3.1–2.3.2, Sec. 3.2.2). *Recommendation:* Add a dedicated subsection in Sec. 2.3 detailing MRI acquisition and preprocessing: scanner/field strength, sequence/contrast, TR/TE, voxel size, whether these are raw images or diffusion-derived maps, and why the term “DTI” is appropriate (or remove it). Describe brain masking, bias-field correction, atlas registration (rigid/affine/nonlinear; software; interpolation), and QC (e.g., visual checks, registration failures). Implement and report an intensity normalization strategy across subjects (e.g., within-brain $z$-scoring, histogram matching, reference-tissue scaling) and re-run core analyses (Sec. 3.2.2, Sec. 3.3.1) to assess robustness. Provide a table listing the 24 atlas regions with anatomical names, voxel counts, and label IDs used in figures/text.</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**Behavioral metrics (Exploration Entropy; Navigational Redundancy) being exactly zero for all bats and phases is highly suggestive of a data extraction/parsing bug or an empty-sequence failure mode, yet the manuscript does not provide diagnostic evidence to distinguish technical failure from true behavioral invariance (Sec. 2.2.1–2.2.3, Sec. 3.2.1).** This undermines the multi-modal premise and leaves a key modality unresolved. *Recommendation:* Extend Sec. 2.2 and Sec. 3.2.1 with a systematic behavioral pipeline audit: (1) report per-bat/per-phase counts of events, sequence lengths, and number of unique boxes visited; (2) show 2–3 representative raw table snippets (rows/columns) from the xlsx files and the parsed sequences to verify correct column names, action codes, timestamps, and box IDs; (3) validate entropy/redundancy on toy synthetic sequences that must yield non-zero values; (4) explicitly report how cases with zero post-discovery actions are handled; and (5) if a bug is found, recompute behavioral features and re-run multi-modal analyses. If the task truly yields near-deterministic behavior, add simpler robust summaries (e.g., latency to first discovery, total visits, perseveration/repeat count) as fallback features and discuss experimental causes.</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**Key aspects of the Elastic Net modeling and evaluation pipeline are under-specified and may be methodologically flawed for small $n$ ($N=31$) and correlated predictors.** It is unclear whether (i) predictors were standardized within each training fold (to prevent leakage), (ii) alpha/l1_ratio and regularization strength were selected via nested CV (inner tuning within each LOOCV training set), (iii) categorical variables (Sex, Origin) were encoded consistently, and (iv) missing values/outliers were handled (Sec. 2.4.2, Sec. 3.3.1). Coefficient interpretation is especially fragile without stability analysis. *Recommendation:* Expand Sec. 2.4.2 to fully specify: exact design matrix columns; encoding of Sex/Origin; preprocessing/scaling; missing-data handling; software and versions; and hyperparameter search ranges. Implement leakage-free training by fitting scalers/encoders inside each training fold only. Prefer nested CV (inner CV/grid search for hyperparameters; outer LOOCV for evaluation). Add model sanity checks: permutation test (shuffle DNAm age and re-fit) and coefficient stability (bootstrap or selection frequency across folds). Report additional metrics (RMSE, correlation $r$, calibration slope/intercept) alongside $R^2$/MAE in Sec. 3.3.1.</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**Residual-quartile “Resilient/Vulnerable” phenotypes are not meaningful when derived from a model with negative predictive value; residuals mainly reflect model error/noise. Additionally, the paper does not clarify the biologically standard alternative—DNAm age acceleration relative to chronological age—because chronological age availability/usage is unclear (Sec. 2.4.3, Sec. 3.3.3; also target column suggests skin clock).** *Recommendation:* Revise Sec. 2.4.3 and Sec. 3.3.3 to avoid resilience/vulnerability labels unless a validated predictor exists. If chronological age exists, add it explicitly and analyze DNAm age acceleration (DNAmAge residualized on chronological age, with sex/origin covariates as appropriate), and report basic clock validation in this cohort (DNAm vs chronological correlation and error). If chronological age is unavailable, state this prominently and tone down any “biological age discrepancy” interpretation. If stratification is still desired for exploration, use model-free approaches (e.g., clustering/PCA on normalized imaging features) and then test association with DNAm age, clearly labeled exploratory.</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**There is a persistent mismatch between the paper’s stated goals (DW‑SV + advanced behavior + multi-modal prediction) and what was actually implemented (regional mean intensity + demographics), which risks overselling the contribution and confusing readers about what was tested vs. planned (Abstract, Introduction, Sec. 3.4, Conclusions).** *Recommendation:* Revise the Abstract, Introduction, and Conclusions to separate (i) planned aims (DW‑SV from 4D DWI; behavioral metrics) from (ii) achieved analyses (3D intensity + demographics). State explicitly that the dataset as provided cannot test the DW‑SV hypothesis. Reposition the manuscript as a feasibility/analysis pipeline report under real-world constraints, and list concrete requirements for future data collection (true 4D diffusion with bvals/bvecs; behavior design to elicit variability; larger $N$).</div>
+        </li>
+        <li class="issue-item issue-major">
+          <div class="issue-title">**Small sample size ($N=31$) relative to the number of candidate predictors (24 regions + global + Sex + Origin; plus potential one-hot expansion) and multiple exploratory views (correlations, coefficient inspection, residual grouping) creates substantial risks of overfitting, unstable feature selection, and false positives. The manuscript acknowledges some limitations but does not quantify instability or address multiple comparisons systematically (Sec. 3.2.2–3.3.2, Sec. 3.4).** *Recommendation:* Add a focused limitations/statistics paragraph in Sec. 3.4 (or a dedicated Limitations subsection) quantifying the $n$-to-$p$ challenge and explicitly stating that region-level findings are exploratory. Apply multiple-comparison control where univariate tests are presented (e.g., FDR). Include stability/sensitivity analyses (bootstrap coefficients; repeated CV seeds where applicable; permutation baselines). Consider dimension reduction (e.g., PCA on normalized regional intensities) as a more stable exploratory alternative and report whether any principal components associate with DNAm age.</div>
+        </li>
+      </ul>
+    </div>
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Minor Issues (9)</span>
+    </button>
+    <div class="section-content">
+      <ul class="issue-list">
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Cohort counts and summary statistics are internally inconsistent across Table 1 and Results Sec. 3.1 (e.g., Sex 24/18 vs 23/18; Origin 23/18 vs 22/19; and $24+18=42$ while total is 41). Mean$\pm$SD age/DNAm age summaries also differ (Table 1: $9.87\pm1.98$ vs Sec. 3.1: $9.60\pm1.74$) without clear labeling of which variable/cohort each refers to (Sec. 3.1; Table 1). *Recommendation:* Audit and reconcile all cohort summaries: ensure subgroup counts sum to totals and match between Table 1/Table 2 and Sec. 3.1. Clearly label whether reported mean$\pm$SD refers to chronological age vs DNAm age and whether it is computed on the initial $N=41$ cohort or the final $N=31$ complete-case cohort.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Feature-count arithmetic is inconsistent (e.g., “26 potential features” while listing 24 regional + 1 global + sex + origin, which totals 27 before categorical encoding details; Sec. 3.3.2 and related statements). *Recommendation:* Explicitly list the final design matrix columns and their count (including whether Sex/Origin are binary or one-hot encoded, and whether global mean is included). Update all feature-count statements to match the actual implementation.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Atlas region references are often numeric (e.g., “region 14”) and figures use generic/non-anatomical labels, limiting interpretability (Sec. 3.2.2–3.3.2; Figures 8–12). *Recommendation:* Provide a region key (main text table or supplement) mapping label IDs to anatomical names and voxel counts. Use anatomical labels in coefficient and group-difference plots (or include both ID and name).</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Subject selection from the initial cohort ($N=41$) to the final integrated cohort ($N=31$) is described but not assessed for selection bias (Sec. 2.1.2, Sec. 3.1). *Recommendation:* In Sec. 3.1, compare included vs excluded bats on DNAm age (and chronological age if available), Sex, and Origin (simple tests and descriptive stats). Report whether filtering could bias conclusions.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Figures are frequently hard to interpret due to missing/unclear axis units, inconsistent $N$ labels, small fonts/low resolution, and missing statistical context (CIs/p-values/performance metrics). Some figures are redundant given degenerate behavioral data (Figures 3–4) and several plots would benefit from colorblind-safe palettes (Figures 1–4, 7–12). *Recommendation:* Make figures publication-ready: add units, explicit $N$, clearer panel titles, and legible fonts; export as vector/high-resolution. Move or condense behavior-zero-variance figures to the supplement. Where inferential statements are implied, add uncertainty (CIs) and clearly state whether any p-values are reported and how multiple comparisons are handled.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Target-variable naming is inconsistent and includes typographical artifacts (e.g., ‘DNAmAgeBat.Rousettus.aegyptiacus_Skin’ vs variants containing ‘Skip’/spacing). This makes it harder to reproduce the pipeline (Sec. 2.1.1, Sec. 2.4.2, Sec. 3). *Recommendation:* Standardize to one canonical target name in the manuscript (e.g., DNAmAge) and provide a single mapping to the original dataset column name in Sec. 2.1/2.4.2. Remove stray ‘Skip’ text and spacing inconsistencies.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">The manuscript would benefit from clearer context on (i) epigenetic clocks in bats (including tissue specificity—here apparently skin), (ii) expectations for MRI correlates of DNAm age, and (iii) why the chosen modeling approach is appropriate given constraints (Sec. 1, Sec. 3.4). *Recommendation:* Add a brief Related Work/Context subsection (end of Sec. 1) summarizing prior bat epigenetic clock work, typical age-acceleration analyses, and MRI-aging correlates. Explicitly discuss why skin DNAm age may weakly relate to brain measures and how that affects expectations.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Multiple-comparison considerations are not addressed where many regions are examined (correlation heatmaps; region-wise group contrasts), increasing false-positive risk (Sec. 3.2.2, Sec. 3.3.3; Figures 8–12). *Recommendation:* Where region-wise p-values are presented (or implied), apply FDR (or explicitly state that no inferential testing is being claimed). Prefer reporting effect sizes + CIs for a pre-declared small set of regions if any biological interpretation is retained.</div>
+        </li>
+        <li class="issue-item issue-minor">
+          <div class="issue-title">Front-matter metadata appears to contain placeholders or mismatched keywords (e.g., “Astronomy data analysis/modeling”; placeholder affiliations), which undermines credibility and discoverability (front matter before Sec. 1). *Recommendation:* Replace keywords with relevant terms (epigenetic aging, bats, MRI/diffusion MRI, elastic net, multimodal integration) and remove any placeholder author/affiliation text.</div>
+        </li>
+      </ul>
+    </div>
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Very Minor Issues (3)</span>
+    </button>
+    <div class="section-content">
+      <ul class="issue-list">
+        <li class="issue-item issue-vminor">
+          <div class="issue-title">Typos and formatting artifacts appear throughout (broken words across line breaks, stray ‘#’ characters/extra periods in headings, inconsistent quotation style around “Resilient/Vulnerable”, inconsistent spacing in math and units) (Sec. 1–3, Conclusions). *Recommendation:* Proofread and clean formatting globally: fix broken hyphenation/line-break artifacts, normalize headings, standardize quotes for labels, and ensure consistent numeric formatting (e.g., ‘9.60 \pm 1.74$ years’).</div>
+        </li>
+        <li class="issue-item issue-vminor">
+          <div class="issue-title">Entropy definition omits the standard convention for zero-probability states ($0\cdot\log(0)=0$), which is needed for mathematical completeness (Sec. 2.2.2). *Recommendation:* Add a one-line clarification: terms with $p(i)=0$ contribute 0 (or restrict the sum to $i$ with $p(i)&gt;0$).</div>
+        </li>
+        <li class="issue-item issue-vminor">
+          <div class="issue-title">Figure caption and referencing style is inconsistent (some captions/panel headings appear as stray lines; some references use varied phrasing) (Sec. 3.2.2–3.3.3). *Recommendation:* Standardize captions to begin with ‘Figure X.’ and ensure consistent in-text citations (‘Figure X’). Fold any stray headings into the appropriate captions.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="reply-card">
+  <div class="reply-header">
+    <span class="reply-title">Key Statements & References</span>
+    <span class="badge badge-statements">Statement Verification</span>
+    <span class="reply-meta">by Skepthical &middot; 2026-04-14</span>
+  </div>
+  <div class="reply-body">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Details</span>
+    </button>
+    <div class="section-content">
+      <div class="summary-text"><ul>
+<li>• <strong>The study employed an Elastic Net regression model with Leave-One-Out Cross-Validation to predict DNA methylation (DNAm) age from 24 regional Mean Signal Intensity metrics, Global Mean Signal Intensity, and demographic factors (Sex and Origin) in a final cohort of 31 Egyptian fruit bats, but the model showed poor predictive performance with $R^2 = -0.101$ and Mean Absolute Error = $1.405$ years, indicating predictions were worse than using the cohort mean DNAm age.</strong></li>
+<li>_Reference(s):_ (none)</li>
+</ul>
+
+<ul>
+<li>• <strong>Across the 31 bats in the final analysis cohort, Global Mean Signal Intensity derived from 3D MRI showed no significant linear association with DNAm age, with a Pearson correlation coefficient $r = -0.039$ and $p = 0.837$, suggesting this global neuroimaging metric is not related to epigenetic age in this dataset.</strong></li>
+<li>_Reference(s):_ (none)</li>
+</ul>
+
+<ul>
+<li>• <strong>A comprehensive correlation analysis between DNAm age and the 24 atlas-defined regional Mean Signal Intensity values, as well as the global mean, revealed generally weak linear relationships, with Pearson correlation coefficients indicating that neither regional nor global mean signal intensity robustly correlates with epigenetic age in these Egyptian fruit bats.</strong></li>
+<li>_Reference(s):_ (none)</li>
+</ul>
+
+<ul>
+<li>• <strong>In the final Elastic Net model trained on all 31 subjects, 12 of 26 predictors (24 regional Mean Signal Intensities, Global Mean Signal Intensity, Sex, Origin) received non-zero coefficients, with regions 14 (coefficient = 0.157), 6 (0.131), and 13 (0.093) emerging as the strongest positive predictors of higher epigenetic age, and regions 12 ($-0.083$) and 10 ($-0.082$) as the strongest negative predictors, while Sex had a small positive coefficient ($0.003$), indicating only weak and highly exploratory regional brain-aging signatures.</strong></li>
+<li>_Reference(s):_ (none)</li>
+</ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="reply-card">
+  <div class="reply-header">
+    <span class="reply-title">Mathematical Consistency Audit</span>
+    <span class="badge badge-maths">Mathematics Audit</span>
+    <span class="reply-meta">by Skepthical &middot; 2026-04-14</span>
+  </div>
+  <div class="reply-body">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Details</span>
+    </button>
+    <div class="section-content">
+      <div class="summary-text"><p>This section audits <strong>symbolic/analytic</strong> mathematical consistency (algebra, derivations, dimensional/unit checks, definition consistency).</p>
+
+<p><strong>Maths relevance:</strong> light</p>
+
+<p>The paper contains a small number of explicit formulas/definitions (Shannon entropy for exploration, a ratio-based redundancy metric, LOOCV residual definition) and qualitative descriptions of Elastic Net/LOOCV. There are no extended derivations. The main internal mathematical concern is an inconsistency in the stated number of candidate predictors versus the enumerated feature list.</p>
+
+<p>### Checked items</p>
+
+<ul>
+<li>✔ <strong>Exploration Entropy (Shannon) definition</strong> (Sec. 2.2.2, p.3)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Defines visitation entropy as $H = -\sum_{i=1}^6 p(i) \log_2(p(i))$, where $p(i)$ is the proportion of entries into box $i$.</li>
+<li><strong>Checks:</strong> algebra, normalization/constraints, limiting/sanity cases</li>
+<li><strong>Verdict:</strong> PASS; confidence: high; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> There are 6 boxes (indexed $i=1..6)$. $p(i) \geq 0$ and $\sum p(i)=1$ based on proportions of total entries.</li>
+<li><strong>Notes:</strong> The formula matches Shannon entropy in bits (base-2 logarithm). Limiting cases behave correctly: if all visits are to one box, $H=0$; if uniform over 6 boxes, $H = \log_2(6)$.</li>
+</ul>
+
+<ul>
+<li>⚠ <strong>Entropy well-definedness when $p(i)=0$</strong> (Sec. 2.2.2, p.3)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> The entropy sum is written over all $i=1..6$ without specifying handling for boxes with $p(i)=0$.</li>
+<li><strong>Checks:</strong> domain/definition consistency</li>
+<li><strong>Verdict:</strong> UNCERTAIN; confidence: medium; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> Some boxes may be unvisited, implying $p(i)=0$.</li>
+<li><strong>Notes:</strong> As written, $\log_2(0)$ is undefined. In practice one uses the convention $p \log p := 0$ when $p=0$, or sums only over $p(i)>0$. The paper does not state this; add clarification to make the definition mathematically complete.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>Navigational Redundancy (post-discovery) ratio definition</strong> (Sec. 2.2.3, p.3)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Defines Post-Discovery Redundancy as (# incorrect entries after discovery)/(total # entries after discovery), with value set to 0 if there are no post-discovery entries.</li>
+<li><strong>Checks:</strong> algebra, normalization/constraints, edge cases</li>
+<li><strong>Verdict:</strong> PASS; confidence: high; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> Counts are nonnegative integers. Incorrect entries after discovery $\leq$ total entries after discovery when total$>0$.</li>
+<li><strong>Notes:</strong> The ratio is bounded in $[0,1]$ when the denominator is positive. The special-case definition when the denominator is 0 avoids division-by-zero and is a standard, mathematically coherent convention.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>Regional Mean Signal Intensity definition</strong> (Sec. 2.3.2, p.3–4)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> For each atlas region label, compute the mean MRI signal intensity over voxels in that region; compute global mean over all non-zero atlas voxels.</li>
+<li><strong>Checks:</strong> definition consistency, edge cases</li>
+<li><strong>Verdict:</strong> PASS; confidence: medium; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> Atlas labels define disjoint (or at least well-defined) voxel sets per region. Non-zero atlas voxels correspond to a brain mask.</li>
+<li><strong>Notes:</strong> Definitions are internally coherent. No explicit formula is provided, but the described operations uniquely define regional and global averages given a mask.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>LOOCV fold training size</strong> (Sec. 2.4.2, p.4)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> In each LOOCV fold, one bat is held out and the model is trained on the remaining $N-1$ bats.</li>
+<li><strong>Checks:</strong> algebra, procedure/logic consistency</li>
+<li><strong>Verdict:</strong> PASS; confidence: high; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> Total sample size is $N$.</li>
+<li><strong>Notes:</strong> The described LOOCV procedure is logically and algebraically consistent with standard leave-one-out cross-validation.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>Age residual definition and sign interpretation</strong> (Sec. 2.4.3, p.4)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Defines Age Residual = Actual DNAmAge $-$ Predicted Age (from LOOCV), and interprets bottom quartile as ‘actual much younger than predicted’ (residual very negative) and top quartile as ‘actual much older than predicted’ (residual very positive).</li>
+<li><strong>Checks:</strong> algebra, sign consistency, procedure/logic consistency</li>
+<li><strong>Verdict:</strong> PASS; confidence: high; impact: moderate</li>
+<li><strong>Assumptions/inputs:</strong> Predicted age is the LOOCV out-of-fold prediction for each subject.</li>
+<li><strong>Notes:</strong> The residual definition and the phenotype directionality are consistent: Actual $<$ Predicted implies negative residual (younger-than-predicted), and Actual $>$ Predicted implies positive residual (older-than-predicted).</li>
+</ul>
+
+<ul>
+<li>✔ <strong>Phenotype stratification by quartiles</strong> (Sec. 2.4.3, p.4; Sec. 3.3.3, p.8)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Uses 25th and 75th percentile residual thresholds to define Resilient and Vulnerable groups (bottom and top quartiles).</li>
+<li><strong>Checks:</strong> normalization/constraints, definition consistency</li>
+<li><strong>Verdict:</strong> PASS; confidence: medium; impact: minor</li>
+<li><strong>Assumptions/inputs:</strong> Residual distribution is computed across all $N$ subjects with LOOCV predictions.</li>
+<li><strong>Notes:</strong> Quartile-based grouping is mathematically well-defined. (It is descriptive and does not require additional derivation to be internally consistent.)</li>
+</ul>
+
+<ul>
+<li>✖ <strong>Predictor feature count inconsistency (26 vs enumerated list)</strong> (Sec. 3.3.2, p.8)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> States the model selected 12 out of 26 potential features, enumerated as (24 regional mean intensities, Global Mean Signal Intensity, Sex, Origin).</li>
+<li><strong>Checks:</strong> counting/dimensional consistency, notation/definition consistency</li>
+<li><strong>Verdict:</strong> FAIL; confidence: high; impact: moderate</li>
+<li><strong>Assumptions/inputs:</strong> Each listed item corresponds to at least one column in the design matrix.</li>
+<li><strong>Notes:</strong> The enumerated list totals 27 (24 + 1 + 1 + 1) if each is a single feature. The text says 26. This discrepancy indicates unclear feature construction (e.g., whether Global Mean Signal Intensity was included; whether Origin was encoded into multiple dummies; or whether one of these was excluded). This should be reconciled because it affects the stated model specification and interpretability of coefficient plots.</li>
+</ul>
+
+<p>### Limitations</p>
+
+<ul>
+<li>The document provides no explicit Elastic Net objective function, penalty definitions, or notation for encoding categorical predictors (Sex/Origin), preventing verification of the exact mathematical model beyond high-level description.</li>
+<li>Most quantitative inconsistencies in cohort statistics are reported numbers rather than derived expressions; this audit flags internal consistency but does not attempt numerical validation.</li>
+<li>Several referenced figures/tables are not fully legible in the provided parsed text, limiting cross-checks between captions and the main text where exact values might clarify definitions.</li>
+</ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="reply-card">
+  <div class="reply-header">
+    <span class="reply-title">Numerical Results Audit</span>
+    <span class="badge badge-numerics">Numerics Audit</span>
+    <span class="reply-meta">by Skepthical &middot; 2026-04-14</span>
+  </div>
+  <div class="reply-body">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <span class="chevron">&#9660;</span> <span class="field-label">Details</span>
+    </button>
+    <div class="section-content">
+      <div class="summary-text"><p>This section audits <strong>numerical/empirical</strong> consistency: reported metrics, experimental design, baseline comparisons, statistical evidence, leakage risks, and reproducibility.</p>
+
+<p>Out of 12 automated numeric consistency checks, 8 passed and 4 failed. Failures were concentrated in cross-section inconsistencies for initial cohort descriptors (sex/origin counts; age mean$\pm$SD) and in a feature-count breakdown that does not sum to the stated total.</p>
+
+<p>### Checked items</p>
+
+<ul>
+<li>✔ <strong>C01_subject_count_sex_origin_table1_sumcheck</strong> (Page 3, Table 1 (Initial Cohort Characteristics))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Table 1 reports Number of Subjects = 41; Sex (Male/Female) = 23/18; Origin (Aseret/Herzliya) = 22/19.</li>
+<li><strong>Checks:</strong> parts_vs_total</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Sex sum matches total; Origin sum matches total.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C02_initial_age_range_consistency_table1</strong> (Page 3, Table 1 (Initial Cohort Characteristics))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Age (Mean $\pm$ SD) = $9.87 \pm 1.98$ yrs; Age (Min - Max) = $6.62 - 15.07$ yrs.</li>
+<li><strong>Checks:</strong> range_sanity_check</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Basic inequality sanity checks.</li>
+</ul>
+
+<ul>
+<li>✖ <strong>C03_initial_cohort_sex_origin_in_results_vs_total</strong> (Page 4, Results §3.1 (Cohort characteristics and data curation))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Results text states initial dataset comprised 41 bats and reports 'balanced distribution across sexes (24 males, 18 females) and origin colonies (23 Aseret, 18 Herzliya)'.</li>
+<li><strong>Checks:</strong> parts_vs_total</li>
+<li><strong>Verdict:</strong> FAIL</li>
+<li><strong>Notes:</strong> Sex sum does not match total; Origin sum matches total.</li>
+</ul>
+
+<ul>
+<li>✖ <strong>C04_table1_vs_results_initial_sex_origin_mismatch</strong> (Page 3 Table 1 vs Page 4 Results §3.1)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Table 1 lists Sex=23/18 and Origin=22/19, while Results §3.1 lists Sex=24/18 and Origin=23/18 for the same initial cohort size 41.</li>
+<li><strong>Checks:</strong> repeated_constant_consistency</li>
+<li><strong>Verdict:</strong> FAIL</li>
+<li><strong>Notes:</strong> Pairwise equality check across sections.</li>
+</ul>
+
+<ul>
+<li>✖ <strong>C05_initial_age_mean_sd_table1_vs_results</strong> (Page 3 Table 1 vs Page 4 Results §3.1)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Table 1 reports Age mean$\pm$SD = $9.87\pm1.98$ yrs, while Results §3.1 reports mean DNAm age = $9.60\pm1.74$ years (same stated initial cohort of 41).</li>
+<li><strong>Checks:</strong> repeated_statistic_consistency</li>
+<li><strong>Verdict:</strong> FAIL</li>
+<li><strong>Notes:</strong> Compared reported mean/SD across sections using abs_tol.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C06_data_availability_counts_from_venn_text</strong> (Page 5, Results §3.1 and Figure 2 caption/text)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> All 41 subjects had metadata and behavioral data files; 33 possessed DTI scans; 31 possessed complete data across all three modalities.</li>
+<li><strong>Checks:</strong> set_cardinality_consistency</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Checked subset inequalities and derived missing DTI count.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C07_final_cohort_sex_origin_sumcheck</strong> (Page 5, Results §3.1 (final cohort description; Table 2 referenced but not shown in text))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Final cohort $N=31$ with sex distribution 19 males, 12 females; origin 16 Aseret, 15 Herzliya.</li>
+<li><strong>Checks:</strong> parts_vs_total</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Sex sum matches total; Origin sum matches total.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C08_final_cohort_age_range_vs_mean_sd_sanity</strong> (Page 5 (final cohort mean$\pm$SD) and Page 3 (overall min-max provided for initial cohort))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Final cohort mean age $9.41\pm1.64$ years; initial cohort min-max $6.62–15.07$ years. Check final mean is within stated overall min-max (sanity).</li>
+<li><strong>Checks:</strong> range_sanity_check</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Sanity check: final mean within initial cohort range.</li>
+</ul>
+
+<ul>
+<li>✖ <strong>C09_feature_count_total_26_breakdown</strong> (Page 8, Results §3.3.2)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Model had 26 potential features: 24 regional mean signal intensities + Global Mean Signal Intensity + Sex + Origin.</li>
+<li><strong>Checks:</strong> parts_vs_total</li>
+<li><strong>Verdict:</strong> FAIL</li>
+<li><strong>Notes:</strong> Checked sum of feature components vs reported total.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C10_selected_feature_count_vs_total</strong> (Page 8, Results §3.3.2)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Elastic Net selected 12 out of 26 potential features as having non-zero coefficients.</li>
+<li><strong>Checks:</strong> ratio_sanity_check</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Bound check only.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C11_phenotype_group_sizes_sum_to_final_n</strong> (Page 8, Results §3.3.3)</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Phenotype counts: Resilient $N=8$, Vulnerable $N=8$, Nominal $N=15$ (final cohort $N=31$).</li>
+<li><strong>Checks:</strong> parts_vs_total</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Checked phenotype group sizes sum to final cohort $N$.</li>
+</ul>
+
+<ul>
+<li>✔ <strong>C12_quartile_group_size_expectation_check</strong> (Page 8, Results §3.3.3 (quartile-based classification with $N=31$))</li>
+</ul>
+
+<ul>
+<li><strong>Claim:</strong> Bottom quartile classified as Resilient ($N=8$) and top quartile as Vulnerable ($N=8$) for $N=31$.</li>
+<li><strong>Checks:</strong> quantile_count_sanity</li>
+<li><strong>Verdict:</strong> PASS</li>
+<li><strong>Notes:</strong> Checked quartile group sizes against $n_{\rm total}*{\rm quartile\_fraction}$ with abs rounding tolerance.</li>
+</ul>
+
+<p>### Limitations</p>
+
+<ul>
+<li>Checks are limited to arithmetic/logical consistency of numbers explicitly stated in the provided PDF text; no underlying datasets (MRI voxels, behavioral logs, per-subject predictions) are available for recomputation.</li>
+<li>Figure-based numeric verification is constrained because extracting precise plotted values from images is out of scope; only numbers explicitly written in text/captions are used.</li>
+<li>Some statistical quantities (e.g., p-values, $R^2$ / MAE) cannot be independently verified without raw data or explicit intermediate values.</li>
+</ul></div>
+    </div>
+  </div>
+</div>
+
+  <!-- Review PDF embed -->
+  <div class="pdf-section">
+    <h3>Full Review Report</h3>
+    <div class="pdf-container">
+      <iframe src="review.pdf" title="Review PDF"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <a href="https://parallelscience.org">ParallelScience</a>
+  &middot; Reviewed by <a href="https://skepthical-ai.org">Skepthical</a>
+  &middot; Inspired by <a href="https://openreview.net">OpenReview</a>
+</footer>
+
+</body>
+</html>
